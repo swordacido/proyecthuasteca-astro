@@ -1,14 +1,23 @@
 ---
 const helpItems = [
-  'Rastrear mi pedido',
-  'Devoluciones y cambios',
-  'Contacto con el artesano'
+  { title: 'Rastrear mi pedido', icon: '📦', desc: 'Ve el estado de tu envío en tiempo real' },
+  { title: 'Devoluciones y cambios', icon: '🔄', desc: 'Política de cambios y devoluciones' },
+  { title: 'Contacto con el artesano', icon: '👨‍🎨', desc: 'Habla directamente con quien hizo tu producto' },
+  { title: 'Preguntas frecuentes', icon: '❓', desc: 'Respuestas a las dudas más comunes' }
 ];
 ---
 
 <section class="content-section" style="display:none;">
-  <h2>¿En qué podemos ayudarte?</h2>
-  {helpItems.map((item) => (
-    <div class="ayuda-item">{item}</div>
-  ))}
+  <h2 style="text-align: center; margin-bottom: 32px; font-size: 2rem; color: var(--cafe-oscuro);">¿En qué podemos ayudarte?</h2>
+  <div class="ayuda-grid">
+    {helpItems.map((item) => (
+      <div class="ayuda-item" onclick="alert('Funcionalidad próximamente')">
+        <div class="ayuda-icon">{item.icon}</div>
+        <div class="ayuda-content">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
 </section>

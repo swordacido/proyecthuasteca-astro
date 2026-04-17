@@ -6,7 +6,7 @@ const prodNombre = document.getElementById("prod-nombre");
 // Navegación entre secciones
 function showSection(sectionId: string): void {
     const sections = document.querySelectorAll('.content-section');
-    sections.forEach(sec => (sec as HTMLElement).style.display = 'none');
+    sections.forEach((sec: Element) => (sec as HTMLElement).style.display = 'none');
 
     const target = document.getElementById('sec-' + sectionId);
     if (target) target.style.display = 'block';
@@ -49,9 +49,18 @@ function toggleAuth(type: string): void {
     }
 }
 
+// Exportar funciones para onclick inline
+;(window as any).showSection = showSection;
+;(window as any).openNav = openNav;
+;(window as any).closeNav = closeNav;
+;(window as any).abrirModal = abrirModal;
+;(window as any).cerrarModal = cerrarModal;
+;(window as any).toggleAuth = toggleAuth;
+
 // Cerrar al clickear fuera
 window.onclick = function (event: MouseEvent) {
     const target = event.target as HTMLElement;
     if (target === modal) cerrarModal();
     if (target === overlay) closeNav();
 }
+
