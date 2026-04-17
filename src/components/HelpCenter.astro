@@ -1,0 +1,14 @@
+---
+const helpItems = [
+  'Rastrear mi pedido',
+  'Devoluciones y cambios',
+  'Contacto con el artesano'
+];
+---
+
+<section class="content-section" style="display:none;">
+  <h2>¿En qué podemos ayudarte?</h2>
+  {helpItems.map((item) => (
+    <div class="ayuda-item">{item}</div>
+  ))}
+</section>

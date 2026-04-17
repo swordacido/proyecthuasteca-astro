@@ -1,0 +1,262 @@
+:root {
+    --fondo: #F9F4E8;
+    /* Crema de fondo */
+    --dorado: #D4A373;
+    /* Corazón / Botones */
+    --cafe-oscuro: #2D2926;
+    /* Texto principal */
+    --terracota: #B0623B;
+    /* Hover / Acento */
+    --blanco: #ffffff;
+    --verde-envio: #00a650;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--fondo);
+    margin: 0;
+    color: var(--cafe-oscuro);
+}
+
+/* --- HEADER --- */
+header {
+    background-color: var(--dorado);
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.search-container {
+    flex-grow: 1;
+    display: flex;
+    background: var(--blanco);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    outline: none;
+}
+
+.search-btn {
+    background: var(--blanco);
+    border: none;
+    padding: 0 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.search-btn img {
+    width: 18px;
+    opacity: 0.7;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+}
+
+.user-menu span {
+    cursor: pointer;
+}
+
+.carrito-btn img {
+    width: 25px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* --- NAV SUB --- */
+.nav-sub {
+    background-color: var(--cafe-oscuro);
+    color: white;
+    padding: 8px 20px;
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.menu-trigger {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    background-color: var(--blanco);
+    overflow-x: hidden;
+    transition: 0.3s;
+}
+
+.sidebar-header {
+    background-color: var(--cafe-oscuro);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar a {
+    padding: 15px 25px;
+    text-decoration: none;
+    color: var(--cafe-oscuro);
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1500;
+    top: 0;
+}
+
+/* --- PRODUCTOS --- */
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta-producto {
+    background: var(--blanco);
+    border-radius: 10px;
+    padding-bottom: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.foto-producto {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.info-producto {
+    padding: 15px;
+}
+
+.precio {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.envio-gratis {
+    color: var(--verde-envio);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-carrito {
+    background-color: var(--dorado);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-carrito:hover {
+    background-color: var(--terracota);
+}
+
+/* --- AUTH / PERFIL --- */
+.auth-container {
+    background: white;
+    max-width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.perfil-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.btn-secundario {
+    background: #f0f2f5;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.venta-hero {
+    text-align: center;
+    background: var(--cafe-oscuro);
+    color: white;
+    padding: 60px 20px;
+    border-radius: 15px;
+}
+
+/* --- MODAL --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-contenido {
+    background: white;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    text-align: center;
+}

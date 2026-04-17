@@ -1,0 +1,16 @@
+---
+export interface Props {
+  username?: string;
+  email?: string;
+}
+
+const { username = 'Cliente Huasteco', email = 'contacto@huasteca.com' } = Astro.props;
+---
+
+<div class="perfil-card">
+  <h2>Mi Perfil</h2>
+  <p><strong>Usuario:</strong> {username}</p>
+  <p><strong>Email:</strong> {email}</p>
+  <button class="btn-secundario">Mis Pedidos</button>
+  <button class="btn-secundario">Direcciones de envío</button>
+</div>

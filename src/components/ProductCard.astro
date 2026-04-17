@@ -1,0 +1,22 @@
+---
+export interface Props {
+  imageUrl: string;
+  productName: string;
+  price: number;
+  hasFreeShipping?: boolean;
+}
+
+const { imageUrl, productName, price, hasFreeShipping = false } = Astro.props;
+---
+
+<div class="tarjeta-producto">
+  <div class="foto-producto" style={`background-image: url('${imageUrl}');`}></div>
+  <div class="info-producto">
+    {hasFreeShipping && <div class="envio-gratis">Envío gratis</div>}
+    <div class="precio">${price}</div>
+    <div class="nombre-prod">{productName}</div>
+    <button class="btn-carrito" onclick={`abrirModal('${productName}')`}>
+      Agregar al carrito
+    </button>
+  </div>
+</div>

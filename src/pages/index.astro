@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ProductCard from '../components/ProductCard.astro';
+import LoginForm from '../components/LoginForm.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import HelpCenter from '../components/HelpCenter.astro';
+import SellerHero from '../components/SellerHero.astro';
+import '../styles/global.css';
+
+const products = [
+  { imageUrl: 'https://via.placeholder.com/300?text=Cafe+Xilitla', productName: 'Café de Grano Xilitla 1kg', price: 350, hasFreeShipping: true },
+  { imageUrl: 'https://via.placeholder.com/300?text=Artesania', productName: 'Blusa Bordada Huasteca', price: 890, hasFreeShipping: false },
+  { imageUrl: 'https://via.placeholder.com/300?text=Sarape', productName: 'Sarape Original Huasteco', price: 1200, hasFreeShipping: true },
+  { imageUrl: 'https://via.placeholder.com/300?text=Miel', productName: 'Miel de la Huasteca 500ml', price: 180, hasFreeShipping: false },
+];
+---
+
+<Layout title="Huasteca a tu casa | Tienda Oficial">
+  <Sidebar />
+
+  <Header />
+
+  <div class="nav-sub">
+    <span class="menu-trigger" onclick="openNav()">☰ Todo</span>
+    <span onclick="showSection('inicio')">Ofertas</span>
+    <span onclick="showSection('venta')">Vender</span>
+    <span onclick="showSection('ayuda')">Ayuda</span>
+  </div>
+
+  <main id="main-content">
+    <section id="sec-inicio" class="content-section">
+      <div class="contenedor-productos">
+        {products.map((product) => (
+          <ProductCard
+            imageUrl={product.imageUrl}
+            productName={product.productName}
+            price={product.price}
+            hasFreeShipping={product.hasFreeShipping}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section id="sec-login" class="content-section" style="display:none;">
+      <LoginForm />
+    </section>
+
+    <section id="sec-perfil" class="content-section" style="display:none;">
+      <ProfileCard />
+    </section>
+
+    <section id="sec-ayuda" class="content-section" style="display:none;">
+      <HelpCenter />
+    </section>
+
+    <section id="sec-venta" class="content-section" style="display:none;">
+      <SellerHero />
+    </section>
+  </main>
+
+  <div id="modalConfirmar" class="modal">
+    <div class="modal-contenido">
+      <h3 style="color: var(--verde-envio);">¡Listo!</h3>
+      <p id="prod-nombre"></p>
+      <button class="btn-carrito" onclick="cerrarModal()">Seguir navegando</button>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/main.ts';
+</script>
